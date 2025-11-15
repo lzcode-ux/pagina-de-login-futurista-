@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Login Futurista</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at center, #020202, #000000 80%);
+        overflow: hidden;
+    }
+
+    /* --- FUNDO ANIMADO --- */
+    .neon-bg {
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(120deg, #00ffff55, #6a00ff55, #ff00ff55);
+        animation: rotate 8s linear infinite;
+        filter: blur(120px);
+        z-index: -2;
+    }
+
+    @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* --- CONTAINER GLASS FUTURISTA --- */
+    .box {
+        width: 380px;
+        padding: 40px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(18px);
+        border: 2px solid rgba(0,255,255,0.3);
+        box-shadow: 0 0 25px #00eaff, inset 0 0 20px #00eaff44;
+        text-align: center;
+        animation: entrada 1s ease forwards;
+    }
+
+    @keyframes entrada {
+        from { transform: scale(0.7); opacity: 0; }
+        to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* TÍTULO */
+    h1 {
+        color: #00eaff;
+        font-size: 32px;
+        margin-bottom: 25px;
+        text-shadow: 0 0 12px #00eaff, 0 0 25px #00ffff;
+    }
+
+    /* INPUTS FUTURISTAS */
+    input {
+        width: 100%;
+        padding: 14px;
+        margin: 12px 0;
+        background: rgba(0,0,0,0.4);
+        border: 1px solid #00eaff66;
+        border-radius: 80px;
+        font-size: 16px;
+        color: #fff;
+        outline: none;
+        box-shadow: 0 0 12px #00eaff44;
+        transition: 0.2s;
+    }
+
+    input:focus {
+        border-color: #00ffff;
+        box-shadow: 0 0 20px #00ffff88;
+    }
+
+    /* BOTÃO NEON */
+    button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 20px;
+        font-size: 17px;
+        background: linear-gradient(90deg, #00eaff, #6a00ff);
+        border: none;
+        border-radius: 100px;
+        color: #fff;
+        cursor: pointer;
+        letter-spacing: 1px;
+        box-shadow: 0 0 15px #00eaff, 0 0 30px #6a00ff;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px #00eaff, 0 0 45px #6a00ff;
+    }
+
+    /* PARTÍCULAS NEON */
+    .particle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: #00ffff;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #36c7e4;
+        animation: float 5s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0) translateX(0);
+        }
+        100% {
+            transform: translateY(-120px) translateX(30px);
+            opacity: 0;
+        }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="neon-bg"></div>
+
+<!-- partículas aleatórias -->
+<div class="particle" style="left:10%; top:70%; animation-duration:4s;"></div>
+<div class="particle" style="left:30%; top:80%; animation-duration:6s;"></div>
+<div class="particle" style="left:60%; top:75%; animation-duration:5s;"></div>
+<div class="particle" style="left:80%; top:85%; animation-duration:7s;"></div>
+
+<div class="box">
+    <h1>LOGIN</h1>
+
+    <input type="email" placeholder="Digite seu e-mail">
+    <input type="password" placeholder="Digite sua senha">
+    
+    <button>Entrar</button>
+</div>
+
+</body>
+</html>
